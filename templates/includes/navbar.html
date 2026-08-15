@@ -1,0 +1,27 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="{% url 'home' %}"><i class="bi bi-compass"></i> Wanderlust</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+        <!--<li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li> -->
+        <li class="nav-item"><a class="nav-link" href="{% url 'destination_list' %}">Destinations</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'package_list' %}">Packages</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'gallery' %}">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+        {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link btn btn-outline-light me-2 text-white" href="{% url 'dashboard' %}"><i class="bi bi-person-circle"></i> Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link text-white-50" href="{% url 'logout' %}">Logout</a></li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link text-white me-2" href="{% url 'login' %}">Login</a></li>
+          <li class="nav-item"><a class="btn btn-warning fw-semibold" href="{% url 'register' %}">Register</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>

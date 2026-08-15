@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Destinations{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="fw-bold text-center mb-4">All Travel Destinations</h2>
+    <div class="row g-4">
+        {% for dest in destinations %}
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                {% if dest.image %}
+                    <img src="{{ dest.image.url }}" class="card-img-top" alt="{{ dest.name }}" style="height: 220px; object-fit: cover;">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ dest.name }}</h5>
+                    <p class="text-muted"><i class="bi bi-geo-alt"></i> {{ dest.country }}</p>
+                    <p class="card-text">{{ dest.description|truncatewords:15 }}</p>
+                    <a href="{% url 'destination_detail' dest.pk %}" class="btn btn-outline-primary w-100">Explore Destination</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center">No destinations added yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

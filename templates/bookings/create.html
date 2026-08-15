@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Book Package{% endblock %}
+
+{% block content %}
+<div class="container my-5" style="max-width: 650px;">
+    <div class="card shadow border-0 p-4">
+        <h3 class="fw-bold mb-3 text-center">Complete Your Booking</h3>
+        <p class="text-center text-muted mb-4">You are booking: <strong>{{ package.package_name }}</strong> (${{ package.price }}/person)</p>
+        <form method="POST">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="text-danger small mt-1">{{ field.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-success btn-lg w-100 fw-bold mt-3">Confirm Booking</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
